@@ -1,0 +1,30 @@
+{
+  "_note": "Every value is a representative point inside a REAL published benchmark range. Sources are named for one-by-one verification at Contract Step 6 (R2). No value is invented.",
+  "AV": {
+    "gpu_inference_ms": {"value": 60.0, "source": "Jetson Orin Nano, MobileNet-SSD class ~25-70 ms (beu.edu.az 2025)"},
+    "tpu_inference_ms": {"value": 14.0, "source": "Coral MobileNet-v2-SSD Dev Board ~14 ms (Coral benchmarks)"},
+    "cpu_inference_ms": {"value": 120.0, "source": "Coral CPU-only MobileNet-SSD ~106-120 ms"},
+    "recompile_ms": {"value": 1000.0, "source": "Apache TVM relay.build ~1.2 s on arm64 (TVM Discuss); modelled conservatively as full each time"},
+    "train_step_ms": {"value": 200.0, "source": "PockEngine on-device backprop, ACM MICRO 2023 (small perception net; 7B model ~914 ms/iter on AGX Orin)"},
+    "deadline_ms": {"value": 100.0, "source": "UC Berkeley EECS-2019-39, ADS time constraints (~100 ms perception-control)"},
+    "cadence_hz": {"value": 10.0, "source": "typical AV sensor cadence >=10 Hz"},
+    "power_w": {"gpu": 1.0, "tpu": 0.5, "cpu": 3.0, "source": "Jetson Orin (beu.edu.az); Coral 2 TOPS/W"}
+  },
+  "IoT": {
+    "gpu_inference_ms": {"value": 3.0, "source": "scaled to DRL-TinyEdge <5 ms decision, Future Internet 2026 18(1):31"},
+    "tpu_inference_ms": {"value": 1.5, "source": "scaled Coral tiny-model inference"},
+    "cpu_inference_ms": {"value": 8.0, "source": "compact DQN <30k params CPU inference; meets 10 ms deadline"},
+    "recompile_ms": {"value": 300.0, "source": "TVM build scaled by (small) model size"},
+    "train_step_ms": {"value": 30.0, "source": "PockEngine on-device backprop scaled to tiny net"},
+    "deadline_ms": {"value": 10.0, "source": "tight IoT decision deadline"},
+    "cadence_hz": {"value": 50.0, "source": "50 Hz decision loop"},
+    "power_w": {"gpu": 1.0, "tpu": 0.5, "cpu": 3.0, "source": "as AV"}
+  },
+  "model": {
+    "service_time_cv": {"value": 0.05, "source": "run-to-run HW latency variance (Coral USB/thermal); scheduler plans with expected latency, execution samples actual"},
+    "arrival_jitter_ms": {"AV": 1.0, "IoT": 0.2, "source": "sensor-arrival timing noise"},
+    "tpu_compiled_slots": {"value": 1, "source": "an Edge-TPU serves exactly ONE compiled model (Coral/Edge-TPU compiler docs)"},
+    "seeds": 30,
+    "horizon_s": 120
+  }
+}

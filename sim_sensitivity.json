@@ -1,0 +1,99 @@
+{
+  "recompile": [
+    {
+      "recompile": 250,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 11.15,
+      "COUPLED": 0.0
+    },
+    {
+      "recompile": 500,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 25.88,
+      "COUPLED": 0.0
+    },
+    {
+      "recompile": 1000,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 54.78,
+      "COUPLED": 0.0
+    },
+    {
+      "recompile": 1500,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 83.36,
+      "COUPLED": 0.0
+    },
+    {
+      "recompile": 2000,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 98.13,
+      "COUPLED": 9.48
+    }
+  ],
+  "train_every": [
+    {
+      "train_every": 10,
+      "STATIC_GPU": 39.72,
+      "EDF": 19.73,
+      "DECOUPLED": 98.97,
+      "COUPLED": 19.57
+    },
+    {
+      "train_every": 20,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 54.78,
+      "COUPLED": 0.0
+    },
+    {
+      "train_every": 40,
+      "STATIC_GPU": 9.52,
+      "EDF": 4.69,
+      "DECOUPLED": 26.84,
+      "COUPLED": 0.0
+    },
+    {
+      "train_every": 80,
+      "STATIC_GPU": 4.62,
+      "EDF": 2.16,
+      "DECOUPLED": 12.94,
+      "COUPLED": 0.0
+    }
+  ],
+  "deadline": [
+    {
+      "deadline": 70,
+      "STATIC_GPU": 23.18,
+      "EDF": 12.18,
+      "DECOUPLED": 56.45,
+      "COUPLED": 0.03
+    },
+    {
+      "deadline": 85,
+      "STATIC_GPU": 21.71,
+      "EDF": 10.47,
+      "DECOUPLED": 55.54,
+      "COUPLED": 0.0
+    },
+    {
+      "deadline": 100,
+      "STATIC_GPU": 19.63,
+      "EDF": 9.7,
+      "DECOUPLED": 54.78,
+      "COUPLED": 0.0
+    },
+    {
+      "deadline": 130,
+      "STATIC_GPU": 16.31,
+      "EDF": 2.74,
+      "DECOUPLED": 53.08,
+      "COUPLED": 0.0
+    }
+  ]
+}
